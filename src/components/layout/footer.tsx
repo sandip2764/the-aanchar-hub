@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { siteConfig } from '@/data/site-config';
+import { Logo } from '@/components/ui/logo';
 
 const quickLinks = [
   { label: 'Home', href: '/' },
@@ -24,9 +25,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <h3 className="font-heading text-2xl font-bold text-background">
-              The Aanchar Hub
-            </h3>
+            <Logo variant="footer" size="lg" />
             <p className="mt-3 font-body text-sm leading-relaxed text-background/70">
               {siteConfig.tagline || 'Authentic homemade pickles crafted with love, tradition, and the finest ingredients.'}
             </p>

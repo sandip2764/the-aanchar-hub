@@ -7,6 +7,7 @@ import { ShoppingCart, Menu, X, ArrowUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useCart } from '@/context/cart-context';
 import { Button } from '@/components/ui/button';
+import { Logo } from '@/components/ui/logo';
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -68,12 +69,8 @@ export function Header() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between md:h-20">
-            {/* Logo */}
-            <Link href="/" className="flex-shrink-0">
-              <span className="font-heading text-xl font-bold text-text md:text-2xl">
-                The Aanchar Hub
-              </span>
-            </Link>
+            {/* Modern Artisan Logo */}
+            <Logo size="md" />
 
             {/* Desktop Navigation */}
             <nav className="hidden items-center gap-8 md:flex">
