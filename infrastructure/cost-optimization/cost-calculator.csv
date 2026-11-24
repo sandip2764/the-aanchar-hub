@@ -1,0 +1,16 @@
+Category,Resource,Specification,Baseline_Hourly_Rate_USD,Baseline_Quantity,Baseline_Unit,Baseline_Monthly_USD,Optimized_Monthly_USD,Monthly_Savings_USD,Savings_Percentage,Notes
+Compute,EC2 Instance,t3.medium (2 vCPU / 4GB RAM),0.0416,730,hours,30.37,0.00,30.37,100.0%,Eliminated completely via Next.js static export
+Storage,EBS gp3 Volume,50 GB general purpose SSD,0.000125,50,GB-month,4.56,0.00,4.56,100.0%,Replaced by S3 object storage
+Database,RDS MySQL,db.t3.micro Single-AZ,0.024,730,hours,17.52,0.00,17.52,100.0%,Replaced by client-side JSON data and LocalStorage
+DB Storage,RDS gp3 Storage,20 GB allocated storage,0.000157,20,GB-month,2.30,0.00,2.30,100.0%,Eliminated with RDS
+Networking,ALB,Application Load Balancer (2 AZs),0.025,730,hours,18.25,0.00,18.25,100.0%,Replaced by CloudFront CDN edge distribution
+NAT Gateway,VPC NAT Gateway,Fixed hourly uptime,0.045,730,hours,32.85,0.00,32.85,100.0%,VPC eliminated entirely
+NAT Data,Data Processing,10 GB outbound egress,0.045,10,GB,0.45,0.00,0.45,100.0%,VPC data charges eliminated
+Data Transfer,Internet Egress,10 GB outbound traffic,0.09,10,GB,0.90,0.00,0.90,100.0%,CloudFront Free Tier covers up to 1 TB/month
+CDN Storage,Amazon S3,S3 Standard (~50MB build),0.000034,0.05,GB-month,0.00,0.01,-0.01,-100.0%,Only 50MB static assets stored
+CDN Requests,S3 GET Requests,Origin fetch requests,0.0004,10,1000s reqs,0.00,0.05,-0.05,-100.0%,Origin fetches cached for 24 hours at CloudFront
+CDN Edge,Amazon CloudFront,Data egress and HTTPS reqs,0.00,10,GB,0.00,0.00,0.00,0.0%,Fully covered by CloudFront permanent Free Tier
+DNS,Amazon Route 53,1 Hosted Zone,0.50,1,zone,0.50,0.50,0.00,0.0%,Optional custom domain zone fee
+SSL/TLS,AWS Certificate Manager,Public wildcard cert,0.00,1,cert,0.00,0.00,0.00,0.0%,Free automated certificate
+TOTAL,Full Infrastructure Stack,Monthly Total Expenditure,N/A,N/A,N/A,107.70,0.56,107.14,99.5%,Over 99% cost reduction achieved
+ANNUAL,Full Infrastructure Stack,12-Month Projected Run Rate,N/A,N/A,N/A,1292.40,6.72,1285.68,99.5%,Saves ~$1285 USD annually

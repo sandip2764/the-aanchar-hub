@@ -1,0 +1,120 @@
+# =============================================================================
+# The Aanchar Hub - CI/CD Deployment Pipeline
+# =============================================================================
+# Builds the Next.js static site and deploys to AWS S3 + CloudFront.
+# Uses GitHub OIDC for secure, keyless AWS authentication.
+# =============================================================================
+
+name: Deploy to AWS
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: ap-south-1
+  NODE_VERSION: "20"
+
+jobs:
+  # ===========================================================================
+  # Build Job - Compile the Next.js static site
+  # ===========================================================================
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+        env:
+          NEXT_PUBLIC_WHATSAPP_NUMBER: ${{ secrets.NEXT_PUBLIC_WHATSAPP_NUMBER }}
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-site
+          path: out/
+          retention-days: 1
+          if-no-files-found: error
+
+  # ===========================================================================
+  # Deploy Job - Sync to S3 and invalidate CloudFront cache
+  # ===========================================================================
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: static-site
+          path: out/
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Sync files to S3
+        run: |
+          aws s3 sync out/ s3://${{ vars.S3_BUCKET }} \
+            --delete \
+            --cache-control "public, max-age=31536000, immutable" \
+            --exclude "*.html" \
+            --exclude "sitemap.xml" \
+            --exclude "robots.txt"
+
+          # Upload HTML files with shorter cache
+          aws s3 sync out/ s3://${{ vars.S3_BUCKET }} \
+            --cache-control "public, max-age=0, must-revalidate" \
+            --include "*.html" \
+            --content-type "text/html"
+
+          # Upload sitemap and robots with moderate cache
+          aws s3 cp out/sitemap.xml s3://${{ vars.S3_BUCKET }}/sitemap.xml \
+            --cache-control "public, max-age=3600" \
+            --content-type "application/xml" \
+            2>/dev/null || true
+
+          aws s3 cp out/robots.txt s3://${{ vars.S3_BUCKET }}/robots.txt \
+            --cache-control "public, max-age=3600" \
+            --content-type "text/plain" \
+            2>/dev/null || true
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }} \
+            --paths "/*"
+
+      - name: Deployment summary
+        run: |
+          echo "## Deployment Complete :rocket:" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Property | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "|----------|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| **S3 Bucket** | \`${{ vars.S3_BUCKET }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **CloudFront** | \`${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Region** | \`${{ env.AWS_REGION }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Commit** | \`${{ github.sha }}\` |" >> $GITHUB_STEP_SUMMARY
