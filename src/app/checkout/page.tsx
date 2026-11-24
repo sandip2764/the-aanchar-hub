@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -318,13 +319,25 @@ export default function CheckoutPage() {
               </h2>
 
               {/* Product items in order */}
-              <div className="divide-y divide-border/60 max-h-60 overflow-y-auto my-4 pr-1">
+              <div className="divide-y divide-border/60 max-h-72 overflow-y-auto my-4 pr-1">
                 {items.map(({ product, quantity }) => (
-                  <div key={product.id} className="py-2.5 flex justify-between items-center text-xs sm:text-sm">
-                    <div className="min-w-0 pr-3">
+                  <div key={product.id} className="py-2.5 flex items-center gap-3 text-xs sm:text-sm">
+                    <div
+                      className="relative h-12 w-12 rounded-lg overflow-hidden bg-background border border-border shrink-0"
+                      style={{ position: 'relative', width: '48px', height: '48px' }}
+                    >
+                      <Image
+                        src={product.image}
+                        alt={product.name}
+                        fill
+                        sizes="48px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
                       <div className="font-semibold text-text truncate">{product.name}</div>
                       <div className="text-xs text-text-muted">
-                        {quantity} × ₹{product.price} ({product.weight})
+                        Qty: {quantity} • {product.weight}
                       </div>
                     </div>
                     <div className="font-semibold text-text shrink-0">

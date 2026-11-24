@@ -134,6 +134,18 @@ h1, h2, h3, h4, h5, h6 {
   background: #777568;
 }
 
+/* Hide Next.js dev overlay indicator button and toast */
+nextjs-portal,
+#nextjs-dev-indicator,
+[data-nextjs-toast],
+[data-nextjs-dialog],
+[data-nextjs-indicator],
+[data-nextjs-dev-tools-button] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 /* Glass Effect Utility */
 .glass {
   background: rgba(255, 253, 247, 0.85);
