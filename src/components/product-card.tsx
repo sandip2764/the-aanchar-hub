@@ -4,10 +4,8 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { cn } from '@/lib/utils';
 import { useCart } from '@/context/cart-context';
 import { Product } from '@/types';
-import { formatPrice } from '@/lib/cart-utils';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ShoppingCart } from 'lucide-react';
@@ -32,10 +30,14 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.08, ease: 'easeOut' }}
       whileHover={{ y: -4 }}
-      className="group relative flex flex-col overflow-hidden rounded-lg bg-surface shadow-md transition-shadow duration-300 hover:shadow-xl"
+      className="group relative flex flex-col overflow-hidden rounded-lg bg-surface shadow-md transition-shadow duration-300 hover:shadow-xl border border-border"
     >
-      {/* Image Container */}
-      <Link href={`/shop/${product.slug}`} className="relative aspect-square overflow-hidden">
+      {/* Image Container with guaranteed height */}
+      <Link
+        href={`/shop/${product.slug}`}
+        className="relative block w-full aspect-square overflow-hidden bg-surface"
+        style={{ position: 'relative', display: 'block', width: '100%', aspectRatio: '1 / 1' }}
+      >
         <Image
           src={product.image}
           alt={product.name}
@@ -68,39 +70,25 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
         )}
 
         {/* Weight */}
-        {product.weight && (
-          <p className="mt-2 font-body text-xs font-medium text-text-muted/80">
-            {product.weight}
-          </p>
-        )}
-
-        {/* Spacer */}
-        <div className="flex-1" />
-
-        {/* Price & Actions */}
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <span className="font-heading text-xl font-bold text-primary-deep">
-            {formatPrice(product.price)}
-          </span>
-
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={handleAddToCart}
-            className="gap-1.5"
-          >
-            <ShoppingCart className="h-4 w-4" />
-            <span className="hidden min-[400px]:inline">Add to Cart</span>
-          </Button>
+        <div className="mt-2 text-xs font-medium text-text-muted">
+          Net Wt. {product.weight}
         </div>
 
-        {/* View Details Link */}
-        <Link
-          href={`/shop/${product.slug}`}
-          className="mt-3 block text-center font-body text-sm font-medium text-olive transition-colors duration-200 hover:text-olive-deep hover:underline"
-        >
-          View Details →
-        </Link>
+        {/* Price and CTA */}
+        <div className="mt-4 flex items-center justify-between pt-3 border-t border-border">
+          <div className="font-heading text-xl font-bold text-text">
+            ₹{product.price.toLocaleString('en-IN')}
+          </div>
+
+          <Button
+            size="sm"
+            onClick={handleAddToCart}
+            className="gap-1.5 font-bold shadow-xs hover:shadow-md"
+          >
+            <ShoppingCart className="h-4 w-4" />
+            <span>Add</span>
+          </Button>
+        </div>
       </div>
     </motion.div>
   );

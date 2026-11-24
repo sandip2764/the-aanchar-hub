@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme {
+:root {
   --color-background: #F8F4E9;
   --color-surface: #FFFDF7;
   --color-primary: #D9A62E;
@@ -19,10 +19,64 @@
   --font-body: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-:root {
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body: 'Manrope', system-ui, sans-serif;
-}
+/* Theme Utilities - 100% Compatible with Turbopack & Webpack */
+.bg-background { background-color: #F8F4E9; }
+.bg-surface { background-color: #FFFDF7; }
+.bg-primary { background-color: #D9A62E; }
+.bg-primary-deep { background-color: #B9851C; }
+.bg-olive { background-color: #657044; }
+.bg-olive-deep { background-color: #3F4A2D; }
+
+.text-background { color: #F8F4E9; }
+.text-surface { color: #FFFDF7; }
+.text-text { color: #29291F; }
+.text-text-muted { color: #777568; }
+.text-primary { color: #D9A62E; }
+.text-primary-deep { color: #B9851C; }
+.text-olive { color: #657044; }
+.text-olive-deep { color: #3F4A2D; }
+
+.border-border { border-color: #E6DDCA; }
+.border-primary { border-color: #D9A62E; }
+.border-primary-deep { border-color: #B9851C; }
+.border-olive { border-color: #657044; }
+.border-olive-deep { border-color: #3F4A2D; }
+
+.font-heading { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+.font-body { font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+.fill-primary { fill: #D9A62E; }
+.fill-olive { fill: #657044; }
+.fill-none { fill: none; }
+.stroke-primary { stroke: #D9A62E; }
+.stroke-olive { stroke: #657044; }
+
+/* Opacity variants */
+.bg-primary\/10 { background-color: rgba(217, 166, 46, 0.1); }
+.bg-primary\/15 { background-color: rgba(217, 166, 46, 0.15); }
+.bg-primary\/20 { background-color: rgba(217, 166, 46, 0.2); }
+.bg-olive\/10 { background-color: rgba(101, 112, 68, 0.1); }
+.bg-olive\/15 { background-color: rgba(101, 112, 68, 0.15); }
+.bg-olive\/20 { background-color: rgba(101, 112, 68, 0.2); }
+.bg-surface\/80 { background-color: rgba(255, 253, 247, 0.8); }
+.bg-surface\/90 { background-color: rgba(255, 253, 247, 0.9); }
+.bg-surface\/95 { background-color: rgba(255, 253, 247, 0.95); }
+.bg-background\/80 { background-color: rgba(248, 244, 233, 0.8); }
+.border-border\/40 { border-color: rgba(230, 221, 202, 0.4); }
+.border-border\/60 { border-color: rgba(230, 221, 202, 0.6); }
+.border-border\/80 { border-color: rgba(230, 221, 202, 0.8); }
+.border-primary\/20 { border-color: rgba(217, 166, 46, 0.2); }
+.border-primary\/30 { border-color: rgba(217, 166, 46, 0.3); }
+.border-olive\/20 { border-color: rgba(101, 112, 68, 0.2); }
+
+/* Hover states */
+.hover\:bg-primary-deep:hover { background-color: #B9851C; }
+.hover\:bg-olive-deep:hover { background-color: #3F4A2D; }
+.hover\:text-primary:hover { color: #D9A62E; }
+.hover\:text-primary-deep:hover { color: #B9851C; }
+.hover\:text-olive:hover { color: #657044; }
+.hover\:text-olive-deep:hover { color: #3F4A2D; }
+.hover\:text-text:hover { color: #29291F; }
 
 /* Base Styles */
 * {

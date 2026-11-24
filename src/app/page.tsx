@@ -108,7 +108,7 @@ export default function HomePage() {
                 <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-surface via-background to-surface shadow-2xl border border-border/60" />
 
                 {/* Hero Jar Image */}
-                <div className="relative w-4/5 h-4/5 z-10 transition-transform duration-500 hover:scale-105">
+                <div className="relative w-4/5 aspect-square z-10 transition-transform duration-500 hover:scale-105" style={{ position: "relative", width: "80%", aspectRatio: "1 / 1" }}>
                   <Image
                     src="/images/hero-pickle-jar.svg"
                     alt="The Aanchar Hub Traditional Homemade Pickle Jar"

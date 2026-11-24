@@ -49,7 +49,7 @@ export default function OurStoryPage() {
           </div>
 
           <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-2xl bg-background border border-border p-4 shadow-inner flex items-center justify-center">
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-2xl bg-background border border-border p-4 shadow-inner flex items-center justify-center" style={{ position: "relative" }}>
               <Image
                 src="/images/hero-pickle-jar.svg"
                 alt="Artisan Aanchar Jar"

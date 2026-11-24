@@ -72,7 +72,7 @@ export default function CartPage() {
               >
                 {/* Product Image & Title */}
                 <div className="flex items-center gap-4 flex-1 min-w-0">
-                  <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-lg overflow-hidden bg-background border border-border/80 shrink-0">
+                  <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-lg overflow-hidden bg-background border border-border/80 shrink-0" style={{ position: "relative" }}>
                     <Image
                       src={product.image}
                       alt={product.name}

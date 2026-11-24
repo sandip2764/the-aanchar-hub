@@ -50,7 +50,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 bg-surface rounded-2xl border border-border p-6 sm:p-10 shadow-sm">
         {/* Product Visual Container */}
         <div className="lg:col-span-6 flex flex-col items-center">
-          <div className="relative aspect-square w-full max-w-md rounded-xl overflow-hidden bg-background border border-border shadow-inner">
+          <div className="relative aspect-square w-full max-w-md rounded-xl overflow-hidden bg-background border border-border shadow-inner" style={{ position: "relative", width: "100%", aspectRatio: "1 / 1" }}>
             <Image
               src={product.image}
               alt={product.name}
